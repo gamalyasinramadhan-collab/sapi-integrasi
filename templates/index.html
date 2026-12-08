@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANDANG.ID — Paspor Bobot & Kondisi Sapi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f6f4ee;
+      background-image: radial-gradient(#d6d1c4 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-rise {
+      opacity: 0;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .cattle-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .cattle-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 38px -18px rgba(15, 61, 46, 0.24);
+      border-color: rgba(15, 61, 46, 0.28);
+    }
+    .cattle-card:hover .cattle-media {
+      transform: scale(1.04);
+    }
+    .cattle-media {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="text-[#1c2420] min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#f6f4ee]/85 border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-[#0f3d2e] text-amber-300 flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:rotate-3 transition-transform">
+          KD
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base tracking-tight text-[#0f3d2e]">KANDANG.ID</span>
+            <span class="text-[10px] font-mono-num uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 border border-amber-500/25">
+              LIVE LOG
+            </span>
+          </div>
+          <span class="text-[11px] text-stone-500 block leading-none mt-0.5">Transparansi Bobot & Kesehatan Ternak</span>
+        </div>
+      </a>
+
+      <a href="/pedagang"
+         class="inline-flex items-center gap-2 bg-[#0f3d2e] hover:bg-[#175440] text-amber-50 text-xs font-bold px-4 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
+        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        Portal Pedagang
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Editorial + Telemetri Ringkas -->
+  <section class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
+    <div class="relative rounded-[28px] overflow-hidden bg-[#0c2d22] text-white shadow-xl border border-emerald-950/40">
+      {% if hero_url %}
+        <img src="{{ hero_url }}" alt="Suasana Kandang Ternak" class="w-full h-64 sm:h-72 object-cover opacity-35" />
+      {% else %}
+        <svg viewBox="0 0 1200 340" class="w-full h-64 sm:h-72 object-cover opacity-40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="1200" height="340" fill="#0f3d2e" />
+          <circle cx="1010" cy="82" r="68" fill="#f59e0b" opacity="0.28" />
+          <path d="M0 235 Q 320 175 640 225 T 1200 198 L 1200 340 L 0 340 Z" fill="#14533e" />
+          <path d="M0 270 Q 430 225 840 272 T 1200 245 L 1200 340 L 0 340 Z" fill="#19664c" />
+        </svg>
+      {% endif %}
+
+      <div class="absolute inset-0 bg-gradient-to-r from-[#091f18]/92 via-[#091f18]/70 to-transparent flex flex-col justify-between p-6 sm:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 text-[11px] font-mono-num uppercase tracking-wider bg-white/10 backdrop-blur px-3 py-1 rounded-full text-amber-200 border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            Verifikasi Terbuka • QR & Web
+          </span>
+          <span class="text-xs text-stone-300 hidden sm:inline">Scan QR di kandang atau pilih unit di katalog</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15]">
+              Kenali Kondisi Sapi <span class="text-amber-300">Secara Jujur</span> Sebelum Deal
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-200/90 mt-2 max-w-xl leading-relaxed">
+              Setiap ekor memiliki nama, kode paspor, estimasi berat kamera, suhu & aktivitas, serta QR Code khusus yang bisa langsung dipindai pembeli.
+            </p>
+          </div>
+
+          <!-- Strip Statistik Halus -->
+          <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 animate-float">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-200/80 block">Total Unit</span>
+              <strong class="text-lg sm:text-xl font-extrabold font-mono-num text-white">{{ total_count }}</strong>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 animate-float" style="animation-delay: 0.8s;">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-200/80 block">Sehat</span>
+              <strong class="text-lg sm:text-xl font-extrabold font-mono-num text-emerald-300">{{ healthy_count }}</strong>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 animate-float" style="animation-delay: 1.6s;">
+              <span class="text-[10px] uppercase tracking-wider text-amber-200/80 block">Rerata Bobot</span>
+              <strong class="text-lg sm:text-xl font-extrabold font-mono-num text-amber-300">{{ avg_weight }}<span class="text-xs font-normal ml-0.5">kg</span></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 flex-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-5 space-y-2">
+          {% for cat, msg in messages %}
+            <div class="p-3.5 rounded-2xl text-xs font-semibold bg-white border border-stone-200 shadow-sm">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Filter Bar -->
+    <form method="GET" class="bg-white/95 backdrop-blur p-3 rounded-2xl border border-stone-200/90 shadow-sm flex flex-wrap gap-2.5 mb-7">
+      <input type="text" name="q" value="{{ search_q }}" placeholder="Cari nama sapi (Bima, Melati, Arjuna...), kode, atau ras..."
+             class="bg-[#f9f8f4] border border-stone-200 rounded-xl px-4 py-2.5 text-sm flex-1 min-w-[220px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d2e]/30 focus:border-[#0f3d2e]" />
+      <select name="status" class="bg-[#f9f8f4] border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d2e]/30 focus:border-[#0f3d2e]">
+        {% for st in ["Semua", "Sehat", "Perlu Perhatian", "Buruk / Sakit"] %}
+          <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="bg-[#0f3d2e] hover:bg-[#165440] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+        Saring Sapi
+      </button>
+      {% if search_q or status_filter != "Semua" %}
+        <a href="/" class="inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs font-semibold text-stone-500 hover:bg-stone-100">
+          Reset
+        </a>
+      {% endif %}
+    </form>
+
+    <!-- Grid 6 Kartu Sapi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for cow in cattle_list %}
+      <article class="cattle-card animate-rise bg-white rounded-[24px] border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between"
+               style="animation-delay: {{ loop.index0 * 75 }}ms;">
+        <div>
+          <!-- Media Frame -->
+          <div class="relative h-52 bg-amber-50/70 overflow-hidden">
+            {% if cow.photo_url %}
+              <img src="{{ cow.photo_url }}" alt="Foto sapi {{ cow.name }}" class="cattle-media w-full h-full object-cover" />
+            {% else %}
+              <svg viewBox="0 0 400 220" class="cattle-media w-full h-full object-cover" role="img" aria-label="Ilustrasi sapi {{ cow.name }}">
+                <defs>
+                  <linearGradient id="bg-{{ cow.code }}" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ecfdf5" />
+                    <stop offset="100%" stop-color="#fef3c7" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#bg-{{ cow.code }})" />
+                <ellipse cx="200" cy="186" rx="115" ry="18" fill="#d6d3d1" opacity="0.55" />
+                <rect x="130" y="96" width="130" height="72" rx="28" fill="#92400e" />
+                <rect x="155" y="106" width="48" height="32" rx="14" fill="#fef3c7" opacity="0.85" />
+                <line x1="145" y1="164" x2="145" y2="188" stroke="#78350f" stroke-width="9" stroke-linecap="round" />
+                <line x1="175" y1="164" x2="175" y2="188" stroke="#78350f" stroke-width="9" stroke-linecap="round" />
+                <line x1="220" y1="164" x2="220" y2="188" stroke="#78350f" stroke-width="9" stroke-linecap="round" />
+                <line x1="246" y1="164" x2="246" y2="188" stroke="#78350f" stroke-width="9" stroke-linecap="round" />
+                <path d="M250 105 Q 285 95 295 118 Q 296 140 272 142 L 248 134 Z" fill="#b45309" />
+                <ellipse cx="282" cy="130" rx="13" ry="10" fill="#fde68a" />
+                <circle cx="278" cy="129" r="2" fill="#451a03" />
+                <circle cx="287" cy="129" r="2" fill="#451a03" />
+                <circle cx="272" cy="112" r="3" fill="#1c1917" />
+                <path d="M262 98 Q 258 84 268 82" fill="none" stroke="#e7e5e4" stroke-width="4" stroke-linecap="round" />
+                <path d="M130 112 Q 112 122 115 145" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            {% endif %}
+
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Status Pill + Pulse -->
+            <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm
+              {% if cow.status == 'Sehat' %} bg-emerald-950/80 text-emerald-200 border border-emerald-400/30
+              {% elif cow.status == 'Perlu Perhatian' %} bg-amber-950/80 text-amber-200 border border-amber-400/30
+              {% else %} bg-rose-950/85 text-rose-200 border border-rose-400/35 {% endif %}">
+              <span class="w-2 h-2 rounded-full
+                {% if cow.status == 'Sehat' %} bg-emerald-400
+                {% elif cow.status == 'Perlu Perhatian' %} bg-amber-400 animate-pulse
+                {% else %} bg-rose-400 animate-ping {% endif %}"></span>
+              {{ cow.status }}
+            </span>
+
+            <span class="absolute bottom-3 left-3.5 font-mono-num text-[11px] font-bold text-white/95 bg-stone-950/55 backdrop-blur px-2.5 py-0.5 rounded-lg">
+              {{ cow.code }}
+            </span>
+          </div>
+
+          <!-- Body -->
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-xl font-extrabold text-[#15201b] tracking-tight">{{ cow.name }}</h2>
+                <p class="text-xs text-stone-500">{{ cow.breed }} • {{ cow.age_months }} bulan</p>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Harga</span>
+                <span class="text-sm font-extrabold font-mono-num text-[#0f3d2e]">
+                  Rp {{ "{:,}".format(cow.price_idr).replace(",", ".") }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Metrik -->
+            <div class="grid grid-cols-2 gap-2.5 bg-[#f7f5ef] rounded-2xl p-3 border border-stone-200/70 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Bobot Kamera</span>
+                <strong class="text-sm font-extrabold font-mono-num text-stone-900">{{ cow.weight_kg }} kg</strong>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Suhu Sensor</span>
+                <strong class="text-sm font-extrabold font-mono-num text-stone-900">{{ cow.temp_c }}°C</strong>
+              </div>
+              <div class="col-span-2 pt-1">
+                <div class="flex items-center justify-between text-[10px] mb-1">
+                  <span class="uppercase tracking-wider text-stone-400">Indeks Aktivitas</span>
+                  <span class="font-mono-num font-bold text-stone-700">{{ cow.activity_score }}/100</span>
+                </div>
+                <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-700
+                    {% if cow.activity_score >= 70 %} bg-emerald-600
+                    {% elif cow.activity_score >= 50 %} bg-amber-500
+                    {% else %} bg-rose-600 {% endif %}"
+                       style="width: {{ cow.activity_score }}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">{{ cow.notes }}</p>
+          </div>
+        </div>
+
+        <!-- Footer Aksi & QR -->
+        <div class="px-5 py-3.5 bg-[#faf9f5] border-t border-stone-100 flex items-center justify-between gap-2.5">
+          <a href="/sapi/{{ cow.code }}"
+             class="flex-1 text-center bg-[#0f3d2e] hover:bg-[#175440] text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+            Buka Paspor Sapi
+          </a>
+          <button type="button"
+                  onclick="openQrModal('{{ cow.code }}', '{{ cow.name }}')"
+                  title="Perbesar QR {{ cow.name }}"
+                  class="group/qr flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-stone-200 rounded-xl px-2.5 py-1.5 transition cursor-pointer">
+            <img src="/qr/{{ cow.code }}.png" alt="QR {{ cow.name }}" class="w-8 h-8 rounded object-contain" />
+            <span class="text-[10px] font-mono-num font-bold text-stone-600 group-hover/qr:text-[#0f3d2e]">QR</span>
+          </button>
+        </div>
+      </article>
+      {% else %}
+      <div class="col-span-full bg-white rounded-3xl border border-stone-200 p-12 text-center">
+        <p class="text-sm font-semibold text-stone-600">Tidak ada sapi yang sesuai dengan pencarian/filter.</p>
+        <a href="/" class="inline-block mt-3 text-xs font-bold text-[#0f3d2e] underline">Tampilkan Semua Sapi</a>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+
+  <!-- Modal QR Code -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4" onclick="closeQrModal(event)">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border border-stone-200 animate-rise" onclick="event.stopPropagation()">
+      <span id="qrModalCode" class="font-mono-num text-xs font-bold text-[#0f3d2e] bg-emerald-50 px-2.5 py-1 rounded-full"></span>
+      <h3 id="qrModalName" class="text-xl font-extrabold text-stone-900 mt-2"></h3>
+      <p class="text-xs text-stone-500 mt-0.5">Scan QR ini untuk membuka halaman langsung sapi</p>
+      <div class="my-4 p-3 rounded-2xl border border-stone-200 bg-stone-50 inline-block">
+        <img id="qrModalImg" src="" alt="QR Code" class="w-44 h-44 object-contain mx-auto" />
+      </div>
+      <div class="flex gap-2">
+        <a id="qrModalLink" href="#" class="flex-1 bg-[#0f3d2e] text-white text-xs font-bold py-2.5 rounded-xl">Buka Halaman</a>
+        <button type="button" onclick="hideQrModal()" class="px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-stone-200/80 bg-white/80 py-4 px-6 text-center text-xs text-stone-400">
+    KANDANG.ID • Sistem Informasi & Transparansi Kondisi Sapi
+  </footer>
+
+  <script>
+    function openQrModal(code, name) {
+      document.getElementById('qrModalCode').textContent = code;
+      document.getElementById('qrModalName').textContent = name;
+      document.getElementById('qrModalImg').src = `/qr/${code}.png`;
+      document.getElementById('qrModalLink').href = `/sapi/${code}`;
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function hideQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function closeQrModal(e) {
+      if (e.target.id === 'qrModal') hideQrModal();
+    }
+  </script>
+</body>
+</html>
